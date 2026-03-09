@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contratos Mixtos - Sistema de Comprobación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Contratos Mixtos</h1>
+        <p class="subtitle">Paso 2: Régimen aplicable a contratos mixtos</p>
+    </header>
+
+    <main>
+        <!-- Barra de progreso -->
+        <div class="progress-section" role="region" aria-label="Progreso del formulario">
+            <div id="progress-text" aria-live="polite">Paso 2 de 21</div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">10%</div>
+            </div>
+        </div>
+
+        <!-- Estado de guardado -->
+        <div id="save-status" class="save-status" aria-live="polite"></div>
+
+        <!-- Opciones seleccionadas -->
+        <section class="pregunta-bloque">
+            <legend><h2>Características Seleccionadas</h2></legend>
+            <ul id="listaOpciones"></ul>
+        </section>
+
+        <!-- Formulario principal -->
+        <form id="mixtosForm">
+            
+            <!-- Bloque Mixto -->
+            <div id="bloqueMixto" class="ocultar">
+                <fieldset class="pregunta-bloque">
+                    <legend>Contratos mixtos</legend>
+                    <p>Régimen aplicable a sus efectos, cumplimiento y extinción, atendiendo a las normas aplicables a las diferentes prestaciones fusionadas en ellos</p>
+                    
+                    <label>
+                        <input type="radio" name="mixto-regimen" value="cumple">
+                        Cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="mixto-regimen" value="no-cumple">
+                        No cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="mixto-regimen" value="na">
+                        No aplica
+                    </label>
+                </fieldset>
+            </div>
+
+            <!-- Mensaje cuando no es mixto -->
+            <div id="bloqueMixtoAviso" class="mostrar">
+                <div class="aviso">
+                    <p>No hay nada que mostrar puesto que no es un contrato mixto</p>
+                </div>
+            </div>
+
+            <!-- Botones de navegación -->
+            <div class="button-container">
+                <button type="button" class="btn-secondary" onclick="retroceder()">
+                    ← Anterior
+                </button>
+                <button type="submit" class="btn-primary">
+                    Siguiente →
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

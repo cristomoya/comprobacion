@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criterios de Adjudicación - Sistema de Comprobación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Criterios de Adjudicación</h1>
+        <p class="subtitle">Paso 8: Criterios para valorar ofertas</p>
+    </header>
+
+    <main>
+        <div class="progress-section">
+            <div id="progress-text">Paso 8 de 21</div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar">38%</div>
+            </div>
+        </div>
+        <div id="save-status" class="save-status"></div>
+        
+        <section class="pregunta-bloque">
+            <legend><h2>Características Seleccionadas</h2></legend>
+            <ul id="listaOpciones"></ul>
+        </section>
+
+        <form id="criteriosForm">
+            <fieldset class="pregunta-bloque">
+                <legend>Criterios de adjudicación</legend>
+                
+                <h4>¿Se han incluido?</h4>
+                <label>
+                    <input type="radio" name="criterios-incluidos" value="si">
+                    Sí
+                </label>
+                <label>
+                    <input type="radio" name="criterios-incluidos" value="no">
+                    No
+                </label>
+
+                <h4>¿La ponderación es correcta?</h4>
+                <label>
+                    <input type="radio" name="ponderacion-correcta" value="si">
+                    Sí
+                </label>
+                <label>
+                    <input type="radio" name="ponderacion-correcta" value="no">
+                    No
+                </label>
+
+                <h4>¿Se han comprobado las fórmulas?</h4>
+                <label>
+                    <input type="radio" name="formulas-comprobadas" value="si">
+                    Sí
+                </label>
+                <label>
+                    <input type="radio" name="formulas-comprobadas" value="no">
+                    No
+                </label>
+
+                <h4>¿Es necesaria la constitución de un comité de expertos?</h4>
+                <label>
+                    <input type="radio" name="comite-expertos" value="si">
+                    Sí
+                </label>
+                <label>
+                    <input type="radio" name="comite-expertos" value="no">
+                    No
+                </label>
+            </fieldset>
+
+            <!-- Procedimiento negociado -->
+            <div id="bloquenegociado" class="ocultar">
+                <fieldset class="pregunta-bloque">
+                    <legend>Procedimiento negociado</legend>
+                    <p>¿Se han incluido los aspectos económicos y técnicos que serán objeto de negociación?</p>
+                    
+                    <label>
+                        <input type="radio" name="negociado-aspectos" value="cumple">
+                        Cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="negociado-aspectos" value="no-cumple">
+                        No cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="negociado-aspectos" value="na">
+                        No aplica
+                    </label>
+                </fieldset>
+            </div>
+
+            <div class="button-container">
+                <button type="button" class="btn-secondary" onclick="retroceder()">← Anterior</button>
+                <button type="submit" class="btn-primary">Siguiente →</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

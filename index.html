@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleccionar Opciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Seguimiento del Progreso</h1>
+    </header>
+
+    <main>
+        <!-- Texto de avance -->
+        <div id="progress-text" aria-live="polite">Paso 1 de 18</div>
+
+        <!-- Contenedor de la barra de progreso -->
+        <div class="progress-container" aria-label="Barra de progreso">
+            <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+        </div>
+
+        <!-- Aviso de avance inicial -->
+        <div id="avisoAvance" aria-live="polite">Cargando progreso...</div>
+        
+        <section>
+            <h2>Seleccione las opciones</h2>
+            <form id="miFormulario" autocomplete="off">
+                <fieldset class="pregunta-bloque">
+                    <legend>Tipo de Contrato</legend>
+                    <label for="servicios"><input type="checkbox" id="servicios" name="opcion" value="Servicios"> Servicios</label><br>
+                    <label for="obras"><input type="checkbox" id="obras" name="opcion" value="Obras"> Obras</label><br>
+                    <label for="suministro"><input type="checkbox" id="suministro" name="opcion" value="Suministro"> Suministro</label><br>
+                    <label for="concesion"><input type="checkbox" id="concesion" name="opcion" value="ConcesionServicios"> Concesión de servicios</label><br>
+                     <label for="concesionObras"><input type="checkbox" id="concesionObras" name="opcion" value="ConcesionObras"> Concesión de Obras</label><br>
+                    <label for="mixto"><input type="checkbox" id="mixto" name="opcion" value="Mixto"> Mixto</label>
+
+                </fieldset>
+
+                <fieldset class="pregunta-bloque">
+                    <legend>Procedimiento</legend>
+                    <label for="negociado"><input type="checkbox" id="negociado" name="opcion" value="negociado"> Procedimiento negociado</label><br>
+                    <label for="abierto"><input type="checkbox" id="abierto" name="opcion" value="abierto"> Abierto</label><br>
+                    <label for="simplificado"><input type="checkbox" id="simplificado" name="opcion" value="simplificado"> Abierto simplificado</label><br>
+                    <label for="abreviado"><input type="checkbox" id="abreviado" name="opcion" value="abreviado"> Abierto simplificado abreviado</label>
+                </fieldset>
+
+                <fieldset class="pregunta-bloque">
+                    <legend>Otras opciones</legend>
+                    <label for="proteccion"><input type="checkbox" id="proteccion" name="opcion" value="Proteccion"> Datos personales</label>
+                     <br>
+                
+                    <label for="lotes"><input type="checkbox" id="lotes" name="opcion" value="lotes"> Lotes</label>
+                </fieldset>
+
+                <button type="submit" class="btn-guardar">Guardar y Continuar</button>
+            </form>
+        </section>
+    </main>
+    
+    <script src="form-script.js"></script>
+</body>
+</html>

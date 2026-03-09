@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+
+    <!--prueba de barra-->
+    <h1>Seguimiento del Progreso</h1>
+
+    <!-- Texto de avance -->
+    <div id="progress-text">Paso 1 de 18</div>
+
+    <!-- Contenedor de la barra de progreso -->
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar">0%</div>
+    </div>
+
+    <!-- Aviso de avance inicial -->
+    <div id="avisoAvance">Cargando progreso...</div>
+
+    <!-- Bloques de contenido -->
+    <div id="bloqueServicios" class="ocultar">
+        <p>Contenido del Bloque Servicios</p>
+    </div>
+    <div id="bloqueObras" class="ocultar">
+        <p>Contenido del Bloque Obras</p>
+    </div>
+
+    <div id="bloquePRTR" class="mostrar">
+        <fieldset>
+            <legend>
+                <h2>Aspectos a incluir en los pliegos</h2>
+            </legend>
+
+            <h3>Hitos y objetivos</h3>
+            <div class="pregunta-bloque">
+                <p><input type="checkbox" id="hitos1"><label for="hitos1"> Referencia a hitos y objetivos</label></p>
+                <p><input type="checkbox" id="hitos2"><label for="hitos2"> Referencia a los plazos temporales para su cumplimiento</label></p>
+                <p><input type="checkbox" id="hitos3"><label for="hitos3"> Referencia a los mecanismos de control</label></p>
+                <p>
+                    <input type="checkbox" id="hitos4">
+                    <label for="hitos4"> Referencia a las consecuencias del incumplimiento por el contratista:</label>
+                    <ul>
+                        <li><input type="checkbox" id="hitos4a"><label for="hitos4a"> Penalidades</label></li>
+                        <li><input type="checkbox" id="hitos4b"><label for="hitos4b"> Causas de resolución de los contratos</label></li>
+                    </ul>
+                </p>
+            </div>
+
+            <h3>Etiquetados</h3>
+            <div class="pregunta-bloque">
+                <p><input type="checkbox" id="etiqueta1"><label for="etiqueta1"> Referencia al cumplimiento de las obligaciones en materia de etiquetado verde</label></p>
+                <p><input type="checkbox" id="etiqueta2"><label for="etiqueta2"> Referencia al cumplimiento de las obligaciones en materia de etiquetado digital</label></p>
+                <p><input type="checkbox" id="etiqueta3"><label for="etiqueta3"> Preceptivo cumplimiento de las obligaciones asumidas en aplicación del principio de no causar daño significativo en el medio ambiente</label></p>
+                <p><input type="checkbox" id="etiqueta4"><label for="etiqueta4"> Consecuencias incumplimiento obligaciones asumidas en aplicación del principio de no causar daño significativo en el medio ambiente</label></p>
+                <p><input type="checkbox" id="etiqueta5"><label for="etiqueta5"> Incluir posibilidad de modificación del contrato para adoptar las correspondientes medidas correctoras</label></p>
+                <p><input type="checkbox" id="etiqueta6"><label for="etiqueta6"> Estructura de datos del sistema de seguimiento adecuada al cumplimiento de los requisitos de etiquetado</label></p>
+            </div>
+
+            <h3>Plan antifraude</h3>
+            <div class="pregunta-bloque">
+                <p>
+                    <input type="checkbox" id="antifraude1">
+                    <label for="antifraude1"> Referencia al plan de medidas antifraude y corrupción</label>
+                    <ul>
+                        <li><input type="checkbox" id="antifraude2"><label for="antifraude2"> Aprobado con anterioridad</label></li>
+                    </ul>
+                </p>
+            </div>
+
+            <h3>Declaración de Ausencia de Conflicto de Intereses (DACI)</h3>
+            <div class="pregunta-bloque">
+                <p><input type="checkbox" id="daci1"><label for="daci1"> Obligación de cumplimentación de la DACI por todos los obligados</label></p>
+                <p><input type="checkbox" id="daci2"><label for="daci2"> Penalidades por su incumplimiento (opcional)</label></p>
+                <p><input type="checkbox" id="daci3"><label for="daci3"> Obligación esencial (opcional)</label></p>
+                <p><input type="checkbox" id="daci4"><label for="daci4"> Causa de resolución (opcional)</label></p>
+            </div>
+
+            <h3>Obligaciones de información conforme al artículo 8.2 de la Orden HFP/1030/2021</h3>
+            <div class="pregunta-bloque">
+                <p><input type="checkbox" id="info1"><label for="info1"> NIF contratista y subcontratistas</label></p>
+                <p><input type="checkbox" id="info2"><label for="info2"> Nombre y razón social</label></p>
+                <p><input type="checkbox" id="info3"><label for="info3"> Domicilio fiscal</label></p>
+                <p><input type="checkbox" id="info4"><label for="info4"> Aceptación de la cesión de datos</label></p>
+                <p>
+                    <input type="checkbox" id="info5">
+                    <label for="info5">
+                        <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-15860&p=20210930&tn=1#ai-15" target="_blank">Declaración responsable anexo IV.C</a>
+                    </label>
+                </p>
+                <p>
+                    <input type="checkbox" id="info6">
+                    <label for="info6">
+                        <a href="https://sede.agenciatributaria.gob.es/Sede/procedimientos/G313.shtml" target="_blank">Acreditación inscripción en el censo de empresarios, profesionales y retenedores</a>
+                    </label>
+                </p>
+            </div>
+
+            <h3>Titular real del beneficiario final de los fondos</h3>
+            <div class="pregunta-bloque">
+                <p><input type="checkbox" id="titular1"><label for="titular1"> Modo de acreditar el titular real</label></p>
+            </div>
+
+            <h3>Controles Comisión Europea</h3>
+            <div class="pregunta-bloque">
+                <p><input type="checkbox" id="control1"><label for="control1"> Sujeción a los controles de la Comisión Europea</label></p>
+            </div>
+
+            <h3>Conservación de la documentación</h3>
+            <div class="pregunta-bloque">
+                <p>
+                    <input type="checkbox" id="doc1">
+                    <label for="doc1">
+                        <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1046#d1e9442-1-1" target="_blank">Normas sobre conservación de la documentación conforme a lo dispuesto en el artículo 132 del Reglamento Financiero</a>
+                    </label>
+                </p>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>
+                <h2>Aspecto a incluir en el expediente administrativo</h2>
+            </legend>
+            <div class="pregunta-bloque">
+                <p><input type="checkbox" id="exp1"><label for="exp1"> Documento recogiendo las actuaciones previas ya realizadas por el órgano de contratación (véase el diagrama)</label></p>
+                <p><input type="checkbox" id="exp2"><label for="exp2"> Certificado constatando que se ha realizado una evaluación del riesgo de fraude</label></p>
+                <p><input type="checkbox" id="exp3"><label for="exp3"> Referencia a la disponibilidad de un procedimiento para abordar conflictos de intereses</label></p>
+                <p><input type="checkbox" id="exp4"><label for="exp4"> Todas las DACI cumplimentadas</label></p>
+                <p><input type="checkbox" id="exp5"><label for="exp5"> Certificado verificando la ausencia de doble financiación</label></p>
+            </div>
+        </fieldset>
+    </div>
+
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script src="recuperar-script.js"></script>
+</body>
+</html>

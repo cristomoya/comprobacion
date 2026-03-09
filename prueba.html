@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .ocultar { display: none; }
+    </style>
+</head>
+<body>
+    <h1>Opciones Seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+        <!--prueba de barra-->
+        <h1>Seguimiento del Progreso</h1>
+
+        <!-- Texto de avance -->
+        <div id="progress-text">Paso 1 de 18</div>
+    
+        <!-- Contenedor de la barra de progreso -->
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar">0%</div>
+        </div>
+    
+        <!-- Aviso de avance inicial -->
+        <div id="avisoAvance">Cargando progreso...</div>
+    
+    <!-- Objeto -->
+    <h3>Definición del objeto del contrato</h3>
+    <div class="subpregunta">
+        <h4>¿Es correcto?</h4>
+        <p><input type="checkbox" id="correcto"> Correcto</p>
+        <p><input type="checkbox" id="incorrecto"> Incorrecto</p>
+
+        <h4>Coincide con el pliego de prescripciones técnicas</h4>
+        <p><input type="checkbox" id="pliego-si"> Sí coincide</p>
+        <p><input type="checkbox" id="pliego-no"> No coincide</p>
+
+        <h4>Coincide con la memoria</h4>
+        <p><input type="checkbox" id="memoria-si"> Sí coincide</p>
+        <p><input type="checkbox" id="memoria-no"> No coincide</p>
+    </div>
+
+    <!-- CPV -->
+    <h3>Nomenclatura Vocabulario Común de Contratos (CPV) de la Comisión Europea, establecida por la Recomendación de la Comisión Europea de 30 de julio de 1996, publicada en el «Diario Oficial de las Comunidades Europeas» L 222 y S 169, ambos de 3 de septiembre de 1996</h3>
+    <div class="subpregunta">
+        <p><input type="checkbox" id="cpv-correcto"> Correcto</p> 
+    </div>
+
+    <!-- Lotes -->
+    <h3>División en lotes</h3>
+    <div class="subpregunta">
+        <h4>¿Se subdivide en lotes?</h4>
+        <p><input type="checkbox" name="justificado" id="lotes-si" onclick="mostrarOcultar('justificado', 'no_lotes')"> Sí</p>
+        <p><input type="checkbox" name="justificado" id="lotes-no" onclick="mostrarOcultar('justificado', 'no_lotes')"> No</p>
+    </div>
+
+    <!-- Se muestra solo si no se ha dividido en lotes -->
+    <div class="subpregunta" id="no_lotes" style="display: none;">
+        <h4>¿Se ha justificado?</h4>
+        <p><input type="checkbox" id="justificado-si"> Sí</p>
+        <p><input type="checkbox" id="justificado-no"> No</p>
+    </div>
+
+    <!-- Necesidades -->
+    <h3>Necesidades administrativas a satisfacer mediante el contrato</h3>
+    <div class="subpregunta">
+        <p><input type="checkbox" id="necesidades-si"> Se establecen</p>
+        <p><input type="checkbox" id="necesidades-no"> No se establecen</p>
+    </div>
+
+    <!-- Factores -->
+    <h3>Factores de todo orden a tener en cuenta</h3>
+    <div class="subpregunta">
+        <p><input type="checkbox" id="factores-si"> Se establecen</p>
+        <p><input type="checkbox" id="factores-no"> No se establecen</p>
+        <p><input type="checkbox" id="factores-no-aplica"> No aplica</p>
+    </div>
+
+    <!-- Bloques de contenido -->
+    <div id="bloqueServicios" class="ocultar">
+        <p>Contenido del Bloque Servicios</p>
+    </div>
+    <div id="bloqueObras" class="ocultar">
+        <p>Contenido del Bloque Obras</p>
+    </div>
+    <div id="bloqueOpcion3" class="ocultar">
+        <p>Contenido del Bloque 3</p>
+    </div>
+
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script>
+        // Muestra u oculta un elemento en función de si un elemento está marcado o no
+        function mostrarOcultar(opcion, idElemento) {
+            var checkboxes = document.getElementsByName(opcion);
+            var seccionMostrar = document.getElementById(idElemento);
+
+            var mostrar = false;
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    mostrar = true;
+                    break;
+                }
+            }
+
+            if (mostrar) {
+                seccionMostrar.style.display = "block";
+            } else {
+                seccionMostrar.style.display = "none";
+            }
+        }
+
+        // Función para el botón "Siguiente"
+        function avanzar() {
+            // Aquí puedes definir qué hacer cuando se hace clic en "Siguiente"
+            alert("Avanzando a la siguiente página...");
+        }
+    </script>
+</body>
+</html>

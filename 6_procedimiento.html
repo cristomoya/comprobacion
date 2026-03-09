@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+    <!--prueba de barra-->
+    <h1>Seguimiento del Progreso</h1>
+
+    <!-- Texto de avance -->
+    <div id="progress-text">Paso 1 de 18</div>
+
+    <!-- Contenedor de la barra de progreso -->
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar">0%</div>
+    </div>
+
+    <!-- Aviso de avance inicial -->
+    <div id="avisoAvance">Cargando progreso...</div>
+
+    
+        <legend>
+            <h2>Procedimiento y forma de adjudicación</h2>
+        </legend>
+
+        <h3>Procedimiento</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>Procedimiento</legend>
+            <label><input type="checkbox" name="opcion" id="abierto" onclick="mostrarOcultar('opcion', 'deuc')"> Abierto</label><br>
+            <label><input type="checkbox" name="opcion" id="simplificado" onclick="mostrarOcultar('opcion', 'declaracion')"> Abierto simplificado</label><br>
+            <label><input type="checkbox" name="opcion" id="abreviado" onclick="mostrarOcultar('opcion', 'declaracion')"> Abierto simplificado abreviado</label><br>
+            <label><input type="checkbox" name="opcion" id="negociado" onclick="mostrarOcultar('opcion', 'deuc')"> Negociado</label><br>
+            <label><input type="checkbox" name="opcion" id="restringido" onclick="mostrarOcultar('opcion', 'deuc')"> Restringido</label><br>
+            <label><input type="checkbox" name="opcion" id="lotes" onclick="mostrarOcultar('opcion', 'bloquelotes')"> lotes</label>
+        </fieldset>
+
+        <div id="bloquelotes" class="ocultar">
+            <h3>Limitaciones a la adjudicación de lotes</h3>
+            <fieldset class="pregunta-bloque">
+               
+                <label><input type="checkbox" name="participar" /> Se ha limitado el numero de lotes a los que participar</label><br>
+                <label><input type="checkbox" name="adjudicar" /> Se ha limitado el número de lotes a adjudicar</label><br>
+                <label><input type="checkbox" name="normasAdjudicacion" /> Se ha incluido los criterios objetivos y no discriminatorios para cuando se exceda del número de lotes a adjudicar</label><br>
+                <label><input type="checkbox" name="UTE" /> ¿Se considera a las UTE o a sus componentes como licitadores?</label><br>
+            </fieldset>
+            
+  <h3>Adjudicación de oferta integradora — Lista de comprobación</h3>
+
+  <fieldset class="pregunta-bloque">
+    <!-- 1. Previsión en pliegos y anuncio -->
+    <label><input type="checkbox" name="prevision_pliego" /> ¿La posibilidad de oferta integradora está establecida en el pliego?</label><br>
+    <label><input type="checkbox" name="prevision_anuncio" /> ¿Se recoge la previsión en el anuncio de licitación?</label><br>
+    <label><input type="checkbox" name="combinaciones_concretas" /> ¿Se han concretado las combinaciones admisibles de lotes?</label><br>
+    <label><input type="checkbox" name="solvencia_por_combinacion" /> ¿Se ha definido la solvencia y capacidad exigida para cada combinación?</label><br>
+
+    <br>
+
+    <!-- 2. Criterios de adjudicación -->
+    <label><input type="checkbox" name="varios_criterios" /> ¿Existen varios criterios de adjudicación (no solo precio)?</label><br>
+    <label><input type="checkbox" name="criterios_definidos" /> ¿Los criterios están claramente definidos en el pliego para comparar ofertas integradas y por lotes?</label><br>
+
+    <br>
+
+    <!-- 3. Evaluación comparativa -->
+    <label><input type="checkbox" name="evaluacion_comparativa_realizada" /> ¿Se ha realizado evaluación comparativa entre la oferta integradora y las ofertas por lotes separados?</label><br>
+    <label><input type="checkbox" name="integradora_mejor_cumplimiento" /> ¿La oferta integradora cumple, en conjunto, mejor los criterios del pliego?</label><br>
+    <label><input type="checkbox" name="documentacion_comparativa" /> ¿Se ha documentado la comparación en el expediente?</label><br>
+
+    <br>
+
+    <!-- 4. Solvencia y clasificación -->
+    <label><input type="checkbox" name="solvencia_economica" /> ¿El licitador acredita solvencia económica/financiera para el conjunto de lotes?</label><br>
+    <label><input type="checkbox" name="solvencia_tecnica" /> ¿El licitador acredita solvencia técnica/profesional para el conjunto de lotes?</label><br>
+    <label><input type="checkbox" name="clasificacion" /> En su caso, ¿se acredita la clasificación empresarial correspondiente al conjunto de lotes?</label><br>
+
+    <br>
+
+    <!-- 5. Documentación y trazabilidad -->
+    <label><input type="checkbox" name="expediente_completo" /> ¿Constan en el expediente todos los informes, actas y justificantes relativos a la oferta integradora?</label><br>
+    <label><input type="checkbox" name="transparencia_trazabilidad" /> ¿Se garantiza la transparencia y trazabilidad de la decisión de adjudicación?</label><br>
+
+    <br>
+
+    <!-- Observaciones -->
+    <label>Observaciones / comentarios:</label><br>
+    <textarea name="observaciones_oferta_integradora" rows="4" style="width:100%;"></textarea>
+  </fieldset>
+
+
+        </div>
+        
+
+        <div id="bloqueabreviado" class="ocultar">
+           
+                <h3>Lista de Comprobación - Procedimiento Abierto Simplificado</h3>
+                 <fieldset class="pregunta-bloque">
+                   <label><input type="checkbox" name="valor_obra" /> El valor estimado del contrato de obras es inferior a 80.000 euros.</label><br>
+                <label><input type="checkbox" name="valor_suministros_servicios" /> El valor estimado del contrato de suministros o servicios es inferior a 60.000 euros.</label><br>
+                <label><input type="checkbox" name="excepcion_intelectual" /> No se aplica a prestaciones de carácter intelectual.</label><br>
+                <label><input type="checkbox" name="plazo_general" /> El plazo para la presentación de proposiciones es de al menos 10 días hábiles.</label><br>
+                <label><input type="checkbox" name="plazo_bienes_corrientes" /> En caso de compras corrientes de bienes, el plazo es de al menos 5 días hábiles.</label><br>
+                <label><input type="checkbox" name="exencion_solvente" /> Se ha eximido a los licitadores de acreditar la solvencia económica, financiera, técnica o profesional.</label><br>
+                <label><input type="checkbox" name="entrega_unico_sobre" /> La oferta se presenta en un único sobre o archivo electrónico.</label><br>
+                <label><input type="checkbox" name="criterios_cuantificables" /> La evaluación de la oferta se realiza mediante criterios cuantificables establecidos en los pliegos.</label><br>
+                <label><input type="checkbox" name="evaluacion_automatica" /> La valoración de las ofertas se efectúa automáticamente o con la ayuda de una unidad técnica.</label><br>
+                <label><input type="checkbox" name="garantia_apertura" /> Se garantiza electrónicamente que las proposiciones no se abren antes de que finalice el plazo de presentación.</label><br>
+                <label><input type="checkbox" name="no_acto_publico" /> No se realiza un acto público de apertura de proposiciones.</label><br>
+                <label><input type="checkbox" name="acceso_informacion" /> Las ofertas presentadas y la documentación son accesibles de forma abierta y sin restricciones por medios informáticos desde el momento de la adjudicación.</label><br>
+                <label><input type="checkbox" name="no_garantia_definitiva" /> No se ha requerido la constitución de garantía definitiva.</label><br>
+                <label><input type="checkbox" name="formalizacion_contrato" /> El contrato se formaliza mediante la firma de aceptación por parte del contratista de la resolución de adjudicación.</label><br>
+                <label><input type="checkbox" name="regulacion_general" /> Se ha aplicado la regulación general del procedimiento abierto simplificado para todo lo no previsto en este apartado.</label>
+            </fieldset>
+        </div>
+
+        <div id="bloquesimplificado" class="ocultar">
+            <h3>Lista de Comprobación - Procedimiento Abierto Simplificado</h3>
+            <fieldset class="pregunta-bloque">
+                
+                <label><input type="checkbox"> 1. <strong>Utilización del procedimiento</strong></label>
+                <ul>
+                    <li><label><input type="checkbox"> Valor estimado igual o inferior a 2.000.000 € para contratos de obras, o en caso de suministro y servicios, cumplir los límites de los artículos 21.1a y 22.1a de la Ley.</label></li>
+                    <li><label><input type="checkbox"> Los criterios de adjudicación no deben ser evaluables mediante juicio de valor, o su ponderación no debe superar el 25% (45% en el caso de servicios de ingeniería y arquitectura).</label></li>
+                </ul>
+                <label><input type="checkbox"> 2. <strong>Publicación del anuncio</strong></label>
+                <ul>
+                    <li><label><input type="checkbox"> Publicación en el perfil de contratante del órgano de contratación.</label></li>
+                    <li><label><input type="checkbox"> Documentación necesaria disponible electrónicamente desde la publicación del anuncio.</label></li>
+                </ul>
+                <label><input type="checkbox"> 3. <strong>Plazos de presentación de proposiciones</strong></label>
+                <ul>
+                    <li><label><input type="checkbox"> Plazo mínimo de 15 días desde la publicación (20 días para contratos de obras).</label></li>
+                </ul>
+                <label><input type="checkbox"> 4. <strong>Especialidades de la tramitación</strong></label>
+                <ul>
+                    <li><label><input type="checkbox"> Los licitadores deben estar inscritos en el Registro Oficial de Licitadores y Empresas Clasificadas.</label></li>
+                    <li><label><input type="checkbox"> No se requiere garantía provisional.</label></li>
+                    <li><label><input type="checkbox"> Las proposiciones deben presentarse en el registro indicado en el anuncio de licitación.</label></li>
+                    <li><label><input type="checkbox"> Presentación de la oferta en un único sobre (o dos si hay criterios evaluables mediante juicio de valor).</label></li>
+                    <li><label><input type="checkbox"> Valoración técnica en 7 días en caso de criterios evaluables mediante juicio de valor.</label></li>
+                    <li><label><input type="checkbox"> La valoración debe hacerse antes de abrir el sobre con criterios cuantificables.</label></li>
+                    <li><label><input type="checkbox"> Verificación de la capacidad y solvencia de empresarios extranjeros.</label></li>
+                </ul>
+                <label><input type="checkbox"> 5. <strong>Casos de urgencia</strong></label>
+                <ul>
+                    <li><label><input type="checkbox"> No habrá reducción de plazos en caso de declaración de urgencia.</label></li>
+                </ul>
+            </fieldset>
+        </div>
+        <h3>Perfil del contratante, forma de acceso (art. 63)</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>¿se ha hecho constar?</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+
+        <h3>Plazo de presentación de ofertas</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>Plazo de presentación de ofertas</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+
+        <h3>Proposiciones</h3>
+        <h3>Documentos a presentar por los licitadores</h3>
+        <fieldset class="pregunta-bloque">
+            
+            <div class="pregunta-bloque" name="opcion" id="deuc" style="display: none;">
+                <label><input type="checkbox" id="deuc"> Deuc</label>
+            </div>
+            <div class="pregunta-bloque" name="opcion" id="declaracion" style="display: none;">
+                <label><input type="checkbox"> Declaración responsable</label>
+            </div>
+        </fieldset>
+
+        <h3>La forma y contenido de las proposiciones</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>Sobre 1</legend>
+            <label><input type="checkbox"> Los documentos se ajustan al procedimiento</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Sobre 2</legend>
+            <label><input type="checkbox"> Los documentos se ajustan a los criterios de adjudicación</label>
+        </fieldset>
+        <div style="display: none;" id="deuc">
+            <fieldset class="pregunta-bloque">
+                <legend>Sobre 3</legend>
+                <label><input type="checkbox"> Los documentos se ajustan a los criterios de adjudicación</label>
+            </fieldset>
+        </div>
+
+        <h3>Variantes con expresión de sus requisitos, límites y modalidades</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>Variantes</legend>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+    </fieldset>
+
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+    <script src="recuperar-script.js"></script>
+</body>
+
+</html>

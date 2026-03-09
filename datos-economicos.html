@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos Económicos - Sistema de Comprobación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Datos Económicos</h1>
+        <p class="subtitle">Paso 4: Presupuesto y créditos</p>
+    </header>
+
+    <main>
+        <!-- Barra de progreso -->
+        <div class="progress-section" role="region" aria-label="Progreso del formulario">
+            <div id="progress-text" aria-live="polite">Paso 4 de 21</div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuenow="19" aria-valuemin="0" aria-valuemax="100">19%</div>
+            </div>
+        </div>
+
+        <!-- Estado de guardado -->
+        <div id="save-status" class="save-status" aria-live="polite"></div>
+
+        <!-- Opciones seleccionadas -->
+        <section class="pregunta-bloque">
+            <legend><h2>Características Seleccionadas</h2></legend>
+            <ul id="listaOpciones"></ul>
+        </section>
+
+        <!-- Formulario principal -->
+        <form id="datosEconomicosForm">
+            
+            <!-- Presupuesto base -->
+            <fieldset class="pregunta-bloque">
+                <legend>Presupuesto base de licitación formulado por la Administración</legend>
+                
+                <h4>Coincidencia con el pliego de prescripciones técnicas</h4>
+                <label>
+                    <input type="radio" name="presupuesto-pliego" value="coincide">
+                    Coincide
+                </label>
+                <label>
+                    <input type="radio" name="presupuesto-pliego" value="no-coincide">
+                    No coincide
+                </label>
+                <label>
+                    <input type="radio" name="presupuesto-pliego" value="na">
+                    No aplica
+                </label>
+
+                <h4>Coincidencia con la memoria</h4>
+                <label>
+                    <input type="radio" name="presupuesto-memoria" value="coincide">
+                    Coincide
+                </label>
+                <label>
+                    <input type="radio" name="presupuesto-memoria" value="no-coincide">
+                    No coincide
+                </label>
+                <label>
+                    <input type="radio" name="presupuesto-memoria" value="na">
+                    No aplica
+                </label>
+            </fieldset>
+
+            <!-- Distribución en anualidades -->
+            <fieldset class="pregunta-bloque">
+                <legend>Distribución en anualidades</legend>
+                
+                <label>
+                    <input type="radio" name="anualidades" value="cumple">
+                    Cumple
+                </label>
+                <label>
+                    <input type="radio" name="anualidades" value="no-cumple">
+                    No cumple
+                </label>
+                <label>
+                    <input type="radio" name="anualidades" value="na">
+                    No aplica
+                </label>
+            </fieldset>
+
+            <!-- Existencia de crédito -->
+            <fieldset class="pregunta-bloque">
+                <legend>Mención expresa de la existencia de los créditos precisos</legend>
+                
+                <label>
+                    <input type="radio" name="credito" value="si">
+                    Sí
+                </label>
+                <label>
+                    <input type="radio" name="credito" value="no">
+                    No
+                </label>
+            </fieldset>
+
+            <!-- Tramitación anticipada -->
+            <div id="anticipada" class="subpregunta ocultar">
+                <fieldset class="pregunta-bloque">
+                    <legend>Tramitación anticipada (artículo 69.4 de la Ley)</legend>
+                    
+                    <label>
+                        <input type="radio" name="tramitacion-anticipada" value="cumple">
+                        Cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="tramitacion-anticipada" value="no-cumple">
+                        No cumple
+                    </label>
+                </fieldset>
+            </div>
+
+            <!-- No origina gastos -->
+            <div id="noGastos" class="subpregunta ocultar">
+                <fieldset class="pregunta-bloque">
+                    <legend>El contrato no origina gastos para la Administración</legend>
+                    
+                    <label>
+                        <input type="radio" name="no-gastos" value="cumple">
+                        Cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="no-gastos" value="no-cumple">
+                        No cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="no-gastos" value="na">
+                        No aplica
+                    </label>
+                </fieldset>
+            </div>
+
+            <!-- Gastos de publicidad -->
+            <fieldset class="pregunta-bloque">
+                <legend>Importe máximo de los gastos de publicidad de licitación del contrato</legend>
+                
+                <label>
+                    <input type="radio" name="gastos-publicidad" value="cumple">
+                    Cumple
+                </label>
+                <label>
+                    <input type="radio" name="gastos-publicidad" value="no-cumple">
+                    No cumple
+                </label>
+            </fieldset>
+
+            <!-- Concesión de servicios -->
+            <div id="bloqueConcesionServicios" class="ocultar">
+                <fieldset class="pregunta-bloque">
+                    <legend>Valor de la concesión</legend>
+                    
+                    <h4>¿Se ha calculado?</h4>
+                    <label>
+                        <input type="radio" name="concesion-calculado" value="si">
+                        Sí
+                    </label>
+                    <label>
+                        <input type="radio" name="concesion-calculado" value="no">
+                        No
+                    </label>
+
+                    <h4>¿Se ha hecho referencia a la forma de cálculo?</h4>
+                    <label>
+                        <input type="radio" name="concesion-forma-calculo" value="si">
+                        Sí
+                    </label>
+                    <label>
+                        <input type="radio" name="concesion-forma-calculo" value="no">
+                        No
+                    </label>
+                </fieldset>
+            </div>
+
+            <!-- Botones de navegación -->
+            <div class="button-container">
+                <button type="button" class="btn-secondary" onclick="retroceder()">
+                    ← Anterior
+                </button>
+                <button type="submit" class="btn-primary">
+                    Siguiente →
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Mostrar/ocultar campos según crédito
+        document.addEventListener('DOMContentLoaded', () => {
+            const creditoInputs = document.querySelectorAll('input[name="credito"]');
+            const anticipadaDiv = document.getElementById('anticipada');
+            const noGastosDiv = document.getElementById('noGastos');
+            
+            creditoInputs.forEach(input => {
+                input.addEventListener('change', (e) => {
+                    if (e.target.value === 'no') {
+                        anticipadaDiv.classList.remove('ocultar');
+                    } else {
+                        anticipadaDiv.classList.add('ocultar');
+                        noGastosDiv.classList.add('ocultar');
+                    }
+                });
+            });
+
+            const anticipadaInputs = document.querySelectorAll('input[name="tramitacion-anticipada"]');
+            anticipadaInputs.forEach(input => {
+                input.addEventListener('change', (e) => {
+                    if (e.target.value === 'no-cumple') {
+                        noGastosDiv.classList.remove('ocultar');
+                    } else {
+                        noGastosDiv.classList.add('ocultar');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

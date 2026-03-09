@@ -1,0 +1,220 @@
+.mostrar {
+    display: block;
+}
+
+.ocultar {
+    display: none;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    margin-left: 100px;
+    justify-content: center;
+    
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%; /* Usar 100% del ancho disponible */
+    max-width: 800px; /* Limitar el ancho máximo */
+    background-color: #fff;
+    padding: 20px;
+    margin: 20px auto; /* Centrar horizontalmente */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column; /* Organizar contenido en una columna */
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 20px 0; /* Añadir margen inferior entre fieldsets */
+}
+
+legend h2 {
+    margin: 0;
+    padding: 10px 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #245de3;
+   
+    
+}
+
+.subpregunta h4 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.subpregunta p {
+    margin: 5px 0;
+    color: #333;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+input[type="checkbox"] {
+    
+    margin-left: 30px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    
+   
+}
+
+label {
+    font-size: 1rem;
+    color: #333;
+}
+
+button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%; /* Botones ocupan el 100% del ancho */
+    margin-bottom: 10px; /* Margen inferior para separación entre botones */
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.floating-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.floating-button:hover {
+    background-color: #218838;
+}
+
+.buttons-container {
+    display: flex;
+    flex-direction: column; /* Organizar botones en columna */
+    align-items: stretch; /* Asegurar que los botones ocupan todo el ancho */
+    margin-top: 20px;
+}
+
+.buttons-container button {
+    flex: none;
+    margin-bottom: 10px; /* Añadir separación entre botones */
+}
+blockquote {
+    margin: 20px 0;              /* Margen superior e inferior */
+    padding: 15px 20px;          /* Espaciado interno */
+    background-color: #f9f9f9;   /* Color de fondo suave */
+    border-left: 5px solid #007BFF; /* Borde lateral de color azul */
+    font-style: italic;          /* Texto en cursiva */
+    color: #555;                 /* Color de texto gris oscuro */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra ligera para destacar */
+}
+
+blockquote p {
+    margin: 0;                   /* Eliminar margen de los párrafos dentro del blockquote */
+    line-height: 1.6;            /* Mejorar la legibilidad */
+}
+/* Contenedor principal de la barra de progreso */
+
+
+/* Barra de progreso */
+.avance {
+    height: 30px;
+    width: 200px;
+    background-color: #09b620;
+    text-align: center;
+    color: rgb(248, 246, 246);
+    border-radius: 25px 0 0 25px;
+    transition: width 0.4s ease;
+}
+
+
+input[type="checkbox"] + label {
+    vertical-align:middle;
+   
+
+}
+label {
+    
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #555;
+}
+
+ /* Estilos para la barra de progreso */
+ .progress-container {
+    width: 100%;
+    background-color: #f3f3f3;
+    border-radius: 25px;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 30px;
+    background-color: #4caf50;
+    text-align: center;
+    line-height: 30px;
+    color: white;
+    border-radius: 25px;
+}
+
+/* Estilos para el texto de avance */
+#progress-text {
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+.pregunta-bloque {
+    margin: 32px 0 24px 0;
+    padding: 20px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    background: #fafbfc;
+}
+.pregunta-bloque legend,
+.pregunta-bloque h3 {
+    font-weight: bold;
+}
+.pregunta-bloque fieldset {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    border: none;
+    padding: 0;
+}
+.pregunta-bloque label {
+    margin-right: 20px;
+}

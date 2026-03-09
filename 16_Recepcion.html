@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+        <!--prueba de barra-->
+        <h1>Seguimiento del Progreso</h1>
+
+        <!-- Texto de avance -->
+        <div id="progress-text">Paso 1 de 18</div>
+    
+        <!-- Contenedor de la barra de progreso -->
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar">0%</div>
+        </div>
+    
+        <!-- Aviso de avance inicial -->
+        <div id="avisoAvance">Cargando progreso...</div> 
+    <!---------------------------------------------------->
+    <legend>
+        <h2>
+            Recepción del contrato
+        </h2>
+    </legend>
+    <!--------------->
+    <h3>
+        Comprobaciones al tiempo de recepción de la calidad del objeto del contrato que se recibe que,
+        en su caso, se reserva la Administración
+    </h3>
+   
+    <div class="pregunta-bloque">
+        <h4></h4>
+        <p><input type="checkbox"><label for="">Cumple</p>
+        <p><input type="checkbox"><label for=""> No cumple</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+
+
+    <!-- Bloques de contenido -->
+    <div id="bloqueServicios" class="ocultar">
+        <p>Contenido del Bloque Servicios</p>
+    </div>
+    <div id="bloqueObras" class="ocultar">
+        <p>Contenido del Bloque Obras</p>
+    </div>
+    <div id="bloqueOpcion3" class="ocultar">
+        <p>Contenido del Bloque 3</p>
+    </div>
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script src="recuperar-script.js"></script>
+</body>
+</html>

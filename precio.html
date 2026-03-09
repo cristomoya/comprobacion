@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precio - Sistema de Comprobación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Precio</h1>
+        <p class="subtitle">Paso 5: Régimen de pagos y revisión de precios</p>
+    </header>
+
+    <main>
+        <!-- Barra de progreso -->
+        <div class="progress-section" role="region" aria-label="Progreso del formulario">
+            <div id="progress-text" aria-live="polite">Paso 5 de 21</div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100">24%</div>
+            </div>
+        </div>
+
+        <!-- Estado de guardado -->
+        <div id="save-status" class="save-status" aria-live="polite"></div>
+
+        <!-- Opciones seleccionadas -->
+        <section class="pregunta-bloque">
+            <legend><h2>Características Seleccionadas</h2></legend>
+            <ul id="listaOpciones"></ul>
+        </section>
+
+        <!-- Formulario principal -->
+        <form id="precioForm">
+            
+            <!-- Régimen de pagos -->
+            <fieldset class="pregunta-bloque">
+                <legend>Se establece el régimen de pagos</legend>
+                
+                <label>
+                    <input type="radio" name="regimen-pagos" value="cumple">
+                    Cumple
+                </label>
+                <label>
+                    <input type="radio" name="regimen-pagos" value="no-cumple">
+                    No cumple
+                </label>
+                <label>
+                    <input type="radio" name="regimen-pagos" value="na">
+                    No aplica
+                </label>
+            </fieldset>
+
+            <!-- Fórmula de revisión -->
+            <fieldset class="pregunta-bloque">
+                <legend>Fórmula de revisión de precios</legend>
+                
+                <label>
+                    <input type="radio" name="revision-precios" value="se-establece">
+                    Se establece
+                </label>
+                <label>
+                    <input type="radio" name="revision-precios" value="no-procedente">
+                    Se indica que no es procedente
+                </label>
+                <label>
+                    <input type="radio" name="revision-precios" value="na">
+                    No aplica
+                </label>
+            </fieldset>
+
+            <!-- Bloque Servicios -->
+            <div id="bloqueServicios" class="ocultar">
+                <fieldset class="pregunta-bloque">
+                    <legend>Sistema de determinación del precio</legend>
+                    
+                    <label>
+                        <input type="radio" name="sistema-precio" value="tanto-alzado">
+                        Tanto alzado
+                    </label>
+                    <label>
+                        <input type="radio" name="sistema-precio" value="precios-unitarios">
+                        Precios unitarios
+                    </label>
+                    <label>
+                        <input type="radio" name="sistema-precio" value="administracion">
+                        Por administración
+                    </label>
+                    <label>
+                        <input type="radio" name="sistema-precio" value="tarifas">
+                        Por tarifas
+                    </label>
+                </fieldset>
+
+                <!-- Precios unitarios -->
+                <div id="unitarios" class="subpregunta ocultar">
+                    <h4>¿Se ha limitado la cantidad al presupuesto?</h4>
+                    <label>
+                        <input type="radio" name="limitado-presupuesto" value="cumple">
+                        Cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="limitado-presupuesto" value="no-cumple">
+                        No cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="limitado-presupuesto" value="na">
+                        No aplica
+                    </label>
+
+                    <blockquote>
+                        <p>El importe del valor estimado por lote tiene carácter meramente orientativo y no vinculante. En consecuencia, no existe obligación de adquisición de un volumen determinado por parte del órgano de contratación.</p>
+                    </blockquote>
+
+                    <h4>¿Se han previsto los pagos parciales?</h4>
+                    <label>
+                        <input type="radio" name="pagos-parciales" value="cumple">
+                        Cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="pagos-parciales" value="no-cumple">
+                        No cumple
+                    </label>
+                    <label>
+                        <input type="radio" name="pagos-parciales" value="na">
+                        No aplica
+                    </label>
+
+                    <blockquote>
+                        <p><strong>Cláusula sugerida:</strong> En el caso de entregas parciales, cuando así se hayan previsto, el contratista tendrá derecho a tantos pagos parciales como entregas, una vez que los productos hayan sido recibidos de conformidad. La entrega exigirá un acto formal y positivo de recepción de acuerdo con las disposiciones vigentes.</p>
+                    </blockquote>
+                </div>
+            </div>
+
+            <!-- Botones de navegación -->
+            <div class="button-container">
+                <button type="button" class="btn-secondary" onclick="retroceder()">
+                    ← Anterior
+                </button>
+                <button type="submit" class="btn-primary">
+                    Siguiente →
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Mostrar/ocultar precios unitarios
+        document.addEventListener('DOMContentLoaded', () => {
+            const sistemaPrecioInputs = document.querySelectorAll('input[name="sistema-precio"]');
+            const unitariosDiv = document.getElementById('unitarios');
+            
+            sistemaPrecioInputs.forEach(input => {
+                input.addEventListener('change', (e) => {
+                    if (e.target.value === 'precios-unitarios' || e.target.value === 'tarifas') {
+                        unitariosDiv.classList.remove('ocultar');
+                    } else {
+                        unitariosDiv.classList.add('ocultar');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

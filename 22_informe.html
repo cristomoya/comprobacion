@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Informe final</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<h1>Resumen del formulario</h1>
+<div id="resumen"></div>
+<button id="btnPDF">Generar PDF</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const respuestas = JSON.parse(sessionStorage.getItem('respuestas')) || {};
+    const contenedor = document.getElementById('resumen');
+
+    // Mostrar todas las respuestas
+    for (const [pregunta, respuesta] of Object.entries(respuestas)) {
+        const p = document.createElement('p');
+        p.innerHTML = `<strong>${pregunta}:</strong> ${respuesta}`;
+        contenedor.appendChild(p);
+    }
+
+    // Generar PDF
+    document.getElementById('btnPDF').addEventListener('click', () => {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        let y = 10;
+        doc.setFontSize(12);
+        doc.text("Informe del formulario", 10, y);
+        y += 10;
+
+        for (const [pregunta, respuesta] of Object.entries(respuestas)) {
+            const texto = `${pregunta}: ${respuesta}`;
+            const lineas = doc.splitTextToSize(texto, 180);
+            doc.text(lineas, 10, y);
+            y += lineas.length * 8;
+            if (y > 270) {
+                doc.addPage();
+                y = 10;
+            }
+        }
+
+        doc.save("informe_formulario.pdf");
+    });
+});
+</script>
+</body>
+</html>

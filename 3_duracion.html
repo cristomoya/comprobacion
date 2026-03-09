@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+    <!--prueba de barra-->
+    <h1>Seguimiento del Progreso</h1>
+
+    <!-- Texto de avance -->
+    <div id="progress-text">Paso 1 de 18</div>
+
+    <!-- Contenedor de la barra de progreso -->
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar">0%</div>
+    </div>
+
+    <!-- Aviso de avance inicial -->
+    <div id="avisoAvance">Cargando progreso...</div>
+
+    <fieldset class="pregunta-bloque">
+        <legend>
+            <h2>Datos Recuperados</h2>
+        </legend>
+        <div class="resultados">
+            <h3>Características del contrato seleccionadas:</h3>
+            <ul id="listaOpciones">
+                <!-- Aquí se mostrarán los datos recuperados -->
+            </ul>
+        </div>
+    </fieldset>
+
+    <fieldset class="pregunta-bloque">
+        <legend>
+            <h2>Duración</h2>
+        </legend>
+
+        <h3>Plazo de ejecución o de duración del contrato</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con el pliego de prescripciones técnicas</legend>
+            <label><input type="checkbox"> Coincide</label>
+            <label><input type="checkbox"> No coincide</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con la memoria</legend>
+            <label><input type="checkbox"> Coincide</label>
+            <label><input type="checkbox"> No coincide</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+
+        <h3>Prórrogas</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>Se establece el número y duración</legend>
+            <label><input type="checkbox"> Si</label>
+            <label><input type="checkbox"> No</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con el pliego de prescripciones técnicas</legend>
+            <label><input type="checkbox"> Coincide</label>
+            <label><input type="checkbox"> No coincide</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con la memoria</legend>
+            <label><input type="checkbox"> Coincide</label>
+            <label><input type="checkbox"> No coincide</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+         <fieldset class="pregunta-bloque">
+            <legend>Plazo de preaviso para que sea obligatoria (art. 29.2)</legend>
+            <label><input type="checkbox"> 2 meses</label>
+            <label><input type="checkbox"> Uno mayor</label>
+            
+        </fieldset>
+    </fieldset>
+
+    <!-- Bloques de contenido -->
+    <div id="bloqueServicios" class="ocultar">
+       
+        <h3>Contratos de servicios</h3>
+         <fieldset class="pregunta-bloque">
+        <label><input type="checkbox"> En su caso, en los contratos complementarios, expresión del plazo de ejecución vinculado a otro contrato de carácter principal.</label>
+         </fieldset>
+    </div>
+    <div id="bloqueObras" class="ocultar">
+        <p>Contenido del Bloque Obras</p>
+    </div>
+    <div id="bloqueOpcion3" class="ocultar">
+        <p>Contenido del Bloque 3</p>
+    </div>
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script src="recuperar-script.js"></script>
+</body>
+</html>

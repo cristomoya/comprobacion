@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+        <!--prueba de barra-->
+        <h1>Seguimiento del Progreso</h1>
+
+        <!-- Texto de avance -->
+        <div id="progress-text">Paso 1 de 18</div>
+    
+        <!-- Contenedor de la barra de progreso -->
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar">0%</div>
+        </div>
+    
+        <!-- Aviso de avance inicial -->
+        <div id="avisoAvance">Cargando progreso...</div>
+   
+    <!-------------------------------------------------------------------------------->
+	<h3>Derechos y obligaciones específicas de las partes del contrato</h3>
+    <div class="pregunta-bloque">
+        <p><input type="checkbox" name="cumple" id="cumple">Cumple</p><h4></h4>
+        <p><input type="checkbox"><label for=""> No cumple</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+    <!-------------------------------------------------------------------------------->
+	<h3>Se establece el régimen de penalidades</h3>
+    <div class="pregunta-bloque">
+        <p><input type="checkbox" name="cumple" id="cumple">Cumple</p><h4></h4>
+        <p><input type="checkbox"><label for=""> No cumple</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+    <!-------------------------------------------------------------------------------->
+	<h3>se estable el plazo un plazo especial de recepción</h3>
+    <div class="pregunta-bloque">
+        <p><input type="checkbox" name="cumple" id="cumple">Cumple</p><h4></h4>
+        <p><input type="checkbox"><label for=""> No cumple</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+    <!-------------------------------------------------------------------------------->
+	<h3>Plazo de garantía</h3>
+    <h4> Se establece</h4>
+    <div class="pregunta-bloque">
+        
+        <p><input type="checkbox" name="opcion" id="cumple">Cumple</p>
+        <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','garantia')"> No cumple</p>
+        <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','garantia')"> No aplica</p>
+    </div>
+
+    <div id="garantia" style="display: none;">
+        <!-------------------------------------------------------------------------------->
+	<h3></h3>
+    <h4>Se justifica su no establecimiento</h4>
+        <div class="pregunta-bloque">
+            
+            <p><input type="checkbox" name="cumple" id="cumple">Cumple</p>
+            <p><input type="checkbox"><label for=""> No cumple</p>
+            <p><input type="checkbox"><label for=""> No aplica</p>
+        </div>
+    </div>
+    <!-------------------------------------------------------------------------------->
+	<h3></h3>
+     <h4>Se especifica el momento en que comienza el plazo de garantía</h4>
+    <div class="pregunta-bloque">
+       
+        <p><input type="checkbox" name="cumple" id="cumple">Cumple</p>
+        <p><input type="checkbox"><label for=""> No cumple</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+
+
+    <!-------------------------------------------------------------------------------->
+	<h3>obligación del contratista de guardar el sigilo sobre el contenido del contrato adjudicado</h3>
+    <div class="pregunta-bloque">
+        <h4></h4>
+        <p><input type="checkbox" name="cumple" id="cumple">Cumple</p>
+        <p><input type="checkbox"><label for=""> No cumple</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+    
+<!---------- BLOQUE SERVICIOS ------------------------------------------------------------------------------------------>
+    <div id="bloqueServicios" class="ocultar">
+        <!------------------------------------------------>
+        <h3>Excepción de la obligación del contratista de presentar un programa de trabajo para la ejecución del
+            contrato</h3>
+        <div class="pregunta-bloque">
+            <h4></h4>
+            <p><input type="checkbox" name="cumple" id="cumple">Cumple</p>
+            <p><input type="checkbox"><label for=""> No cumple</p>
+            <p><input type="checkbox"><label for=""> No aplica</p>
+        </div>
+        <!--------------------------------------------------->
+        <h3>Lugar de la prestación</h3>
+        <div class="pregunta-bloque">
+            <h4></h4>
+            <p><input type="checkbox" name="cumple" id="cumple">Cumple</p>
+            <p><input type="checkbox"><label for=""> No cumple</p>
+            <p><input type="checkbox"><label for=""> No aplica</p>
+        </div>
+    </div>
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script src="recuperar-script.js"></script>
+</body>
+</html>

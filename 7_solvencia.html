@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+    <!--prueba de barra-->
+    <h1>Seguimiento del Progreso</h1>
+
+    <!-- Texto de avance -->
+    <div id="progress-text">Paso 1 de 18</div>
+
+    <!-- Contenedor de la barra de progreso -->
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar">0%</div>
+    </div>
+
+    <!-- Aviso de avance inicial -->
+    <div id="avisoAvance">Cargando progreso...</div>
+    <div id="bloqueabreviado" class="ocultar">
+        <blockquote>No hace falta acreditar la solvencia al tramitarse por procedimiento abierto simplificado abreviado</blockquote>
+    </div>
+
+    <!-- SOLVENCIA ECONOMICA -->
+    <h3>Solvencia Económica</h3>
+     <h3>Criterio</h3>
+     <fieldset class="pregunta-bloque">
+       
+        <label><input type="checkbox"> Cifra anual de negocios en los tres últimos años con indicación expresa del valor mínimo exigido</label><br>
+        <label><input type="checkbox"> Bien cifra anual de negocios en el ámbito al que se refiera el contrato, en los tres últimos años con indicación expresa del valor mínimo exigido</label><br>
+        <label><input type="checkbox"> Patrimonio neto al cierre del último ejercicio económico para el que esté vencida la obligación de aprobación de cuentas anuales, con indicación expresa del valor mínimo exigido o del ratio mínimo exigido</label><br>
+        <label><input type="checkbox"> Ratio entre activos y pasivos, al cierre del último ejercicio económico para el que esté vencida la obligación de aprobación de cuentas anuales, con indicación expresa del valor mínimo exigido o del ratio mínimo exigido.</label><br>
+        <label><input type="checkbox"> Otros documentos</label>
+
+    </fieldset>
+    <h3>Umbral</h3>
+    <fieldset class="pregunta-bloque">
+        
+        <label><input type="checkbox"> Correcto</label>
+        <label><input type="checkbox"> Incorrecto</label>
+        
+    </fieldset>
+
+    <!-- BLOQUE SERVICIOS -->
+    <div id="bloqueServicios" class="ocultar">
+        <h2>Solvencia Servicios</h2>
+        <h3>¿Se han incluido los criterios de solvencia?</h3>
+        <fieldset class="pregunta-bloque">
+            <label><input type="checkbox"> Se ha incluido</label>
+            <label><input type="checkbox"> No</label>
+        </fieldset>
+        <h3>Clasificación</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>¿Se ha incluido?</legend>
+            <label><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','solvenciaServicios')"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+        </fieldset>
+        <div id="solvenciaServicios" style="display: none;">
+            <fieldset class="pregunta-bloque">
+                <legend>¿Se respeta el máximo de cuatro subgrupos?</legend>
+                <label><input type="checkbox"> Cumple</label>
+                <label><input type="checkbox"> No cumple</label>
+            </fieldset>
+            <fieldset class="pregunta-bloque">
+                <legend>¿Se respeta la categoría?</legend>
+                <label><input type="checkbox"> Cumple</label>
+                <label><input type="checkbox"> No cumple</label>
+            </fieldset>
+        </div>
+        <fieldset class="pregunta-bloque">
+            <legend>Criterio</legend>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego1')">
+                    Una relación de los principales servicios o trabajos realizados de igual o similar naturaleza que los que constituyen el objeto del contrato en el curso de, como máximo los tres últimos años
+                </label>
+            </p>
+            <div id="serviciospliego1" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificará el importe anual sin incluir los impuestos que el empresario deberá acreditar como ejecutado, en el año de mayor ejecución del periodo antes indicado, en trabajos del grupo o subgrupo al que corresponde el contrato.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego2')">
+                    Declaración indicando los técnicos o las unidades técnicas, estén o no integradas en la empresa, de los que ésta disponga para la ejecución de las obras, acompañada de los documentos acreditativos correspondientes.
+                </label>
+            </p>
+            <div id="serviciospliego2" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales exigidos, así como el número de técnicos y de experiencia profesional mínima exigida a dichos técnicos, o las características y capacidades mínimas de las unidades técnicas exigidas, según corresponda.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego3')">
+                    Títulos académicos y profesionales del empresario y de los directivos de la empresa y, en particular, del responsable o responsables de las obras.
+                </label>
+            </p>
+            <div id="serviciospliego3" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales exigidos.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego4')">
+                    En los casos adecuados, indicación de las medidas de gestión medioambiental que el empresario podrá aplicar al ejecutar el contrato.
+                </label>
+            </p>
+            <div id="serviciospliego4" style="display: none;">
+                <blockquote>
+                    <p>Con indicación expresa de las normas técnicas o especificaciones técnicas aplicables a la ejecución y a la verificación objetiva de la correcta aplicación de dichas medidas.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego5')">
+                    Declaración sobre la plantilla media anual de la empresa y la importancia de su personal directivo durante los tres últimos años, acompañada de la documentación justificativa correspondiente.
+                </label>
+            </p>
+            <div id="serviciospliego5" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los valores mínimos exigidos de los mismos.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego6')">
+                    Declaración indicando la maquinaria, material y equipo técnico del que se dispondrá para la ejecución de las obras, a la que se adjuntará la documentación acreditativa pertinente.
+                </label>
+            </p>
+            <div id="serviciospliego6" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán la maquinaria, material y equipos que como mínimo deben estar a disposición del empresario, así como las capacidades funcionales mínimas de cada uno de ellos.</p>
+                </blockquote>
+            </div>
+            <label>
+                <input type="checkbox">
+                Cuando se trate de servicios o trabajos complejos o cuando, excepcionalmente, deban responder a un fin especial, un control efectuado por el órgano de contratación o, en nombre de éste, por un organismo oficial u homologado competente del Estado en que esté establecido el empresario, siempre que medie acuerdo de dicho organismo. El control versará sobre la capacidad técnica del empresario y, si fuese necesario, sobre los medios de estudio y de investigación de que disponga y sobre las medidas de control de la calidad.
+            </label>
+            <label>
+                <input type="checkbox">
+                Parte o partes del contrato que el empresario tiene el propósito de subcontratar. En los pliegos se especificará el porcentaje máximo de subcontratación admitido, y en su caso, la parte o partes del contrato que no puedan ser objeto de subcontratación a un tercero.
+            </label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con la memoria</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con el pliego</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+    </div>
+
+    <!-- BLOQUE OBRAS -->
+    <div id="bloqueObras" class="ocultar">
+        <h2>Solvencia de obras</h2>
+        <h3>¿Se han incluido los criterios de solvencia?</h3>
+        <fieldset class="pregunta-bloque">
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+        </fieldset>
+        <h3>Clasificación</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>¿Es excluyente</legend>
+            <label><input type="checkbox" name="opcion" ><label for=""></label>Si
+            </label>
+            <label><input type="checkbox"name="opcion" onchange="mostrarOcultar('opcion','solvencia-noClasificacion')"><label for=""> No</label>
+            <label><input type="checkbox"><label for=""> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>¿Se ha incluido?</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Se respeta el máximo de cuatro subgrupos</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Se respeta la categoria</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <div id="solvencia-noClasificacion" style="display: none">
+            <h3>Solvencia técnica del empresario</h3>
+            <fieldset class="pregunta-bloque">
+                <legend>Criterio</legend>
+                <label><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego1')""><label for=""></label>  Relación de las obras ejecutadas en el curso de los últimos cinco años</label>
+                <div id=" pliego1" style="display: none;">
+                    <blockquote>
+                        <p>
+                            En los pliegos se especificará el importe anual sin incluir los impuestos que el empresario
+                            deberá acreditar como ejecutado, en el año de mayor ejecución del periodo antes indicado, en
+                            trabajos del grupo o subgrupo al que corresponde el contrato.
+                        </p>
+                    </blockquote>
+                </div>
+                <label><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego2')"><label for=""></label>
+                    Declaración indicando los técnicos o las unidades técnicas, estén o no integradas en la empresa, de los
+                    que ésta disponga para la ejecución de las obras, acompañada de los documentos acreditativos
+                    correspondientes.</label>
+                <div id="pliego2" style="display: none;">
+                    <blockquote>
+                        <p>
+                            En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales
+                            exigidos,
+                            así como el número de técnicos y de experiencia profesional mínima exigida a dichos técnicos, o
+                            las características y capacidades mínimas de las unidades técnicas exigidas, según corresponda.
+                        </p>
+                    </blockquote>
+                </div>
+                <label><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego3')"><label for=""></label>
+                    Títulos académicos y profesionales del empresario y de los directivos de la empresa y, en particular,
+                    del responsable o responsables de las obras.
+                    <div id="pliego3" style="display: none;">
+                        <blockquote>
+                            <p>
+                                En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales
+                                exigidos.
+                            </p>
+                        </blockquote>
+                    </div>
+                    <label><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego4') "><label for=""></label> En
+                        los casos adecuados, indicación de las medidas de gestión medioambiental que el
+                        empresario podrá aplicar al ejecutar el contrato,</label>
+                    <div id="pliego4" style="display: none;">
+                        <blockquote>
+                            <p>
+                                con indicación expresa de las normas técnicas o especificaciones técnicas aplicables a la
+                                ejecución
+                                y a la verificación objetiva de la correcta aplicación de dichas medidas.
+                            </p>
+                        </blockquote>
+                    </div>
+                    <label><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego5')"><label for="">
+                            Declaración sobre la plantilla media anual de la empresa y la importancia de su personal directivo
+                            durante los tres últimos años, acompañada de la documentación justificativa correspondiente.</label>
+                    <div id="pliego5" style="display: none;">
+                        <blockquote>
+                            <p>
+                                En los pliegos se especificarán los valores mínimos exigidos de los mismos.
+                            </p>
+                        </blockquote>
+                    </div>
+                    <label>
+                        <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego6')"><label for=""></label>
+                        Declaración indicando la maquinaria, material y equipo técnico del que se dispondrá
+                        para la ejecución de las obras, a la que se adjuntará la documentación acreditativa pertinente.
+                        <div id="pliego6" style="display: none;">
+                            <blockquote>
+                                <p>
+                                    En los pliegos se especificarán la maquinaria, material y equipos que como mínimo deben estar a
+                                    disposición del empresario, así como las capacidades funcionales mínimas de cada uno de ellos.
+                                </p>
+                            </blockquote>
+                        </div>
+                        <div class="subpregunta">
+                            <h4>Coincide con la memoria</h4>
+                            <p><input type="checkbox"><label for="">Cumple</p>
+                            <p><input type="checkbox"><label for=""> No cumple</p>
+                            <p><input type="checkbox"><label for=""> No aplica</p>
+                        </div>
+            
+                        <div class="subpregunta">
+                            <h4>Coincide con el pliego</h4>
+                            <p><input type="checkbox"><label for="">Cumple</p>
+                            <p><input type="checkbox"><label for=""> No cumple</p>
+                            <p><input type="checkbox"><label for=""> No aplica</p>
+                        </div>
+                    </fieldset>
+            </div>
+            <!-------------------------------------------------------------------------------->
+            <!-------------------------------------------------------------------------------->
+            <h3>
+                Solvencia técnica nuevas empresas
+            </h3>
+            <h4>Criterio</h4>
+             <fieldset class="pregunta-bloque">
+            <div class="pregunta-bloque">
+                
+            
+                <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego7')"><label for=""></label>
+                    Declaración indicando los técnicos o las unidades técnicas, estén o no integradas en la empresa, de los que ésta disponga para la ejecución de las obras, acompañada de los documentos acreditativos correspondientes.</p>
+                <div id="pliego7" style="display: none;">
+            
+                    <blockquote>
+                        <p>
+                            En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales exigidos,
+                            así como el número de técnicos y de experiencia profesional mínima exigida a dichos técnicos, o
+                            las características y capacidades mínimas de las unidades técnicas exigidas, según corresponda.
+                        </p>
+                    </blockquote>
+                </div>
+                <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego8')"><label for=""> Títulos
+                        académicos y profesionales del empresario y de los directivos de la empresa y, en particular, del
+                        responsable o responsables de las obras.
+                        <div id="pliego8" style="display: none;">
+                            <blockquote>
+                                <p>
+                                    En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales
+                                    exigidos.
+                                </p>
+                            </blockquote>
+                        </div>
+                        <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego9') "> En los casos
+                            adecuados, indicación de las medidas de gestión medioambiental que el empresario podrá aplicar
+                            al ejecutar el contrato,</p>
+                        <div id="pliego9" style="display: none;">
+                            <blockquote>
+                                <p>
+                                    con indicación expresa de las normas técnicas o especificaciones técnicas aplicables a
+                                    la ejecución
+                                    y a la verificación objetiva de la correcta aplicación de dichas medidas.
+                                </p>
+                            </blockquote>
+                        </div>
+                        <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego10')"> Declaración
+                            sobre la plantilla media anual de la empresa y la importancia de su personal directivo durante
+                            los tres últimos años, acompañada de la documentación justificativa correspondiente.</p>
+                        <div id="pliego10" style="display: none;">
+                            <blockquote>
+                                <p>
+                                    En los pliegos se especificarán los valores mínimos exigidos de los mismos.
+                                </p>
+                            </blockquote>
+                        </div>
+                        <p>
+                            <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','pliego11')"> Declaración
+                            indicando la maquinaria, material y equipo técnico del que se dispondrá para la ejecución de las
+                            obras, a la que se adjuntará la documentación acreditativa pertinente.
+                            <div id="pliego11" style="display: none;">
+                                <blockquote>
+                                    <p>
+                                        En los pliegos se especificarán la maquinaria, material y equipos que como mínimo deben
+                                        estar a disposición del empresario, así como las capacidades funcionales mínimas de cada
+                                        uno de ellos.
+                                    </p>
+                                </blockquote>
+                            </div>
+                            </fieldset>
+                            <div class="pregunta-bloque">
+                                <h4>Coincide con la memoria</h4>
+                                <p><input type="checkbox"><label for=""> Coincide</p>
+                                <p><input type="checkbox"><label for=""> No coincide</p>
+                                <p><input type="checkbox"><label for=""> No aplica</p>
+                            </div>
+            
+                            <div class="pregunta-bloque">
+                                <h4>Coincide con el pliego</h4>
+                                <p><input type="checkbox"><label for=""> Coincide</p>
+                                <p><input type="checkbox"><label for=""> No coincide</p>
+                                <p><input type="checkbox"><label for=""> No aplica</p>
+                            </div>
+            
+                </div>
+                
+                </div>
+
+    </div>
+    <!--BLOQUE SUMINISTROS------------------------------------------------------------------------------------------------->
+    <div id="bloqueSuministro" class="ocultar">
+        <h3>Solvencia técnica del empresario</h3>
+         <h3>Criterio</h3>
+        <fieldset class="pregunta-bloque">
+           
+            <label>
+                <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego1')">
+                Una relación de los principales servicios o trabajos realizados de igual o similar naturaleza que los que constituyen el objeto del contrato en el curso de, como máximo los tres últimos años
+            </label>
+
+            <div id="serviciospliego1" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificará el importe anual sin incluir los impuestos que el empresario deberá acreditar como ejecutado, en el año de mayor ejecución del periodo antes indicado, en trabajos del grupo o subgrupo al que corresponde el contrato.</p>
+                </blockquote>
+            </div>
+            <p></p>
+            <label>
+                <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego2')">
+                Declaración indicando los técnicos o las unidades técnicas, estén o no integradas en la empresa, de los que ésta disponga para la ejecución de las obras, acompañada de los documentos acreditativos correspondientes.
+            </label>
+            <div id="serviciospliego2" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales exigidos, así como el número de técnicos y de experiencia profesional mínima exigida a dichos técnicos, o las características y capacidades mínimas de las unidades técnicas exigidas, según corresponda.</p>
+                </blockquote>
+            </div>
+            <p>
+
+            </p>
+            <label>
+                <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego3')">
+                Títulos académicos y profesionales del empresario y de los directivos de la empresa y, en particular, del responsable o responsables de las obras.
+            </label>
+            <div id="serviciospliego3" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales exigidos.</p>
+                </blockquote>
+            </div>
+            <p></p>
+            <label>
+                <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego4')">
+                En los casos adecuados, indicación de las medidas de gestión medioambiental que el empresario podrá aplicar al ejecutar el contrato.
+            </label>
+            <div id="serviciospliego4" style="display: none;">
+                <blockquote>
+                    <p>Con indicación expresa de las normas técnicas o especificaciones técnicas aplicables a la ejecución y a la verificación objetiva de la correcta aplicación de dichas medidas.</p>
+                </blockquote>
+            </div>
+            <p></p>
+            <label>
+                <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego5')">
+                Declaración sobre la plantilla media anual de la empresa y la importancia de su personal directivo durante los tres últimos años, acompañada de la documentación justificativa correspondiente.
+            </label>
+            <div id="serviciospliego5" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los valores mínimos exigidos de los mismos.</p>
+                </blockquote>
+            </div>
+            <p></p>
+            <label>
+                <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego6')">
+                Declaración indicando la maquinaria, material y equipo técnico del que se dispondrá para la ejecución de las obras, a la que se adjuntará la documentación acreditativa pertinente.
+            </label>
+            <div id="serviciospliego6" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán la maquinaria, material y equipos que como mínimo deben estar a disposición del empresario, así como las capacidades funcionales mínimas de cada uno de ellos.</p>
+                </blockquote>
+            </div>
+            <p></p>
+            <label>
+                <input type="checkbox">
+                Cuando se trate de servicios o trabajos complejos o cuando, excepcionalmente, deban responder a un fin especial, un control efectuado por el órgano de contratación o, en nombre de éste, por un organismo oficial u homologado competente del Estado en que esté establecido el empresario, siempre que medie acuerdo de dicho organismo. El control versará sobre la capacidad técnica del empresario y, si fuese necesario, sobre los medios de estudio y de investigación de que disponga y sobre las medidas de control de la calidad.
+            </label>
+            <p></p>
+            <label>
+                <input type="checkbox">
+                Parte o partes del contrato que el empresario tiene el propósito de subcontratar. En los pliegos se especificará el porcentaje máximo de subcontratación admitido, y en su caso, la parte o partes del contrato que no puedan ser objeto de subcontratación a un tercero.
+            </label>
+            <p></p>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con la memoria</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide with el pliego</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+    </div>
+
+    <!-- BLOQUE CONCESIÓN DE SERVICIOS -->
+    <div id="bloqueConcesionServicios" class="ocultar">
+        <h3>Solvencia Concesión de servicios</h3>
+        <fieldset class="pregunta-bloque">
+            <legend>¿Se han incluido los criterios de solvencia?</legend>
+            <label><input type="checkbox"> Se ha incluido</label>
+            <label><input type="checkbox"> No</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>¿Se ha incluido?</legend>
+            <label><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','solvenciaServicios')"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+        </fieldset>
+        <div id="solvenciaServicios" style="display: none;">
+            <fieldset class="pregunta-bloque">
+                <legend>¿Se respeta el máximo de cuatro subgrupos?</legend>
+                <label><input type="checkbox"> Cumple</label>
+                <label><input type="checkbox"> No cumple</label>
+            </fieldset>
+            <fieldset class="pregunta-bloque">
+                <legend>¿Se respeta la categoria?</legend>
+                <label><input type="checkbox"> Cumple</label>
+                <label><input type="checkbox"> No cumple</label>
+            </fieldset>
+        </div>
+        <fieldset class="pregunta-bloque">
+            <legend>Criterio</legend>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego1')">
+                    Una relación de los principales servicios o trabajos realizados de igual o similar naturaleza que los que constituyen el objeto del contrato en el curso de, como máximo los tres últimos años
+                </label>
+            </p>
+            <div id="serviciospliego1" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificará el importe anual sin incluir los impuestos que el empresario deberá acreditar como ejecutado, en el año de mayor ejecución del periodo antes indicado, en trabajos del grupo o subgrupo al que corresponde el contrato.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego2')">
+                    Declaración indicando los técnicos o las unidades técnicas, estén o no integradas en la empresa, de los que ésta disponga para la ejecución de las obras, acompañada de los documentos acreditativos correspondientes.
+                </label>
+            </p>
+            <div id="serviciospliego2" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales exigidos, así como el número de técnicos y de experiencia profesional mínima exigida a dichos técnicos, o las características y capacidades mínimas de las unidades técnicas exigidas, según corresponda.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego3')">
+                    Títulos académicos y profesionales del empresario y de los directivos de la empresa y, en particular, del responsable o responsables de las obras.
+                </label>
+            </p>
+            <div id="serviciospliego3" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los títulos o acreditaciones académicos o profesionales exigidos.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego4')">
+                    En los casos adecuados, indicación de las medidas de gestión medioambiental que el empresario podrá aplicar al ejecutar el contrato.
+                </label>
+            </p>
+            <div id="serviciospliego4" style="display: none;">
+                <blockquote>
+                    <p>Con indicación expresa de las normas técnicas o especificaciones técnicas aplicables a la ejecución y a la verificación objetiva de la correcta aplicación de dichas medidas.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego5')">
+                    Declaración sobre la plantilla media anual de la empresa y la importancia de su personal directivo durante los tres últimos años, acompañada de la documentación justificativa correspondiente.
+                </label>
+            </p>
+            <div id="serviciospliego5" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán los valores mínimos exigidos de los mismos.</p>
+                </blockquote>
+            </div>
+            <p>
+                <label>
+                    <input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','serviciospliego6')">
+                    Declaración indicando la maquinaria, material y equipo técnico del que se dispondrá para la ejecución de las obras, a la que se adjuntará la documentación acreditativa pertinente.
+                </label>
+            </p>
+            <div id="serviciospliego6" style="display: none;">
+                <blockquote>
+                    <p>En los pliegos se especificarán la maquinaria, material y equipos que como mínimo deben estar a disposición del empresario, así como las capacidades funcionales mínimas de cada uno de ellos.</p>
+                </blockquote>
+            </div>
+            <label>
+                <input type="checkbox">
+                Cuando se trate de servicios o trabajos complejos o cuando, excepcionalmente, deban responder a un fin especial, un control efectuado por el órgano de contratación o, en nombre de éste, por un organismo oficial u homologado competente del Estado en que esté establecido el empresario, siempre que medie acuerdo de dicho organismo. El control versará sobre la capacidad técnica del empresario y, si fuese necesario, sobre los medios de estudio y de investigación de que disponga y sobre las medidas de control de la calidad.<br>
+            </label>
+            <label>
+                <input type="checkbox">
+                Parte o partes del contrato que el empresario tiene el propósito de subcontratar. En los pliegos se especificará el porcentaje máximo de subcontratación admitido, y en su caso, la parte o partes del contrato que no puedan ser objeto de subcontratación a un tercero.
+            </label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con la memoria</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>Coincide con el pliego</legend>
+            <label><input type="checkbox"> Cumple</label>
+            <label><input type="checkbox"> No cumple</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+        <fieldset class="pregunta-bloque">
+            <legend>¿Se han diferenciado las condiciones de solvencia en función de las fases sucesivas?(art. 86.3)</legend>
+            <label><input type="checkbox"> Si</label>
+            <label><input type="checkbox"> No</label>
+            <label><input type="checkbox"> No aplica</label>
+        </fieldset>
+    </div>
+    <!-- Adscripción de medios -->
+    <h3>Compromiso de adscripción de medios</h3>
+    <fieldset class="pregunta-bloque">
+        
+        <label><input type="checkbox">¿se le atrbuye caracter de obligación esencial?</label><br>
+        <label><input type="checkbox"> ¿se establecen penalidades?</label><br>
+        <label><input type="checkbox"> ¿Es proporcinal a la entidad del contrato?</label><br>
+       
+    </fieldset>
+   
+    
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script src="recuperar-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+
+    <!--prueba de barra-->
+    <h1>Seguimiento del Progreso</h1>
+
+    <!-- Texto de avance -->
+    <div id="progress-text">Paso 1 de 18</div>
+
+    <!-- Contenedor de la barra de progreso -->
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar">0%</div>
+    </div>
+
+    <!-- Aviso de avance inicial -->
+    <div id="avisoAvance">Cargando progreso...</div>
+
+    <!-- Bloques de contenido -->
+    <div id="bloqueServicios" class="ocultar">
+        <p>Contenido del Bloque Servicios</p>
+    </div>
+    <div id="bloqueObras" class="ocultar">
+        <p>Contenido del Bloque Obras</p>
+    </div>
+    <!--
+    <div id="bloqueProteccion" class="mostrar">
+        <blockquote>Al no conllevar cesión de datos no es necesario que conste en el pliego ninguna cuestión sobre esto</blockquote>
+    </div>
+    -->
+    <div id="bloqueProteccion" class="ocultar">
+        <fieldset>
+            <legend>
+                <h2>Protección de datos</h2>
+            </legend>
+            <h3>Obligación del futuro contratista de respetar la normativa vigente en materia de protección de datos</h3>
+            <div class="pregunta-bloque">
+                <p>
+                    <input type="checkbox" id="cumple1">
+                    <label for="cumple1">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple1">
+                    <label for="nocumple1">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica1">
+                    <label for="noaplica1">No aplica</label>
+                </p>
+            </div>
+
+            <h3>Contratos que conllevan tratamiento de datos</h3>
+            <div class="pregunta-bloque">
+                <h3>La finalidad para la cual se cederán dichos datos</h3>
+                <p>
+                    <input type="checkbox" id="cumple2">
+                    <label for="cumple2">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple2">
+                    <label for="nocumple2">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica2">
+                    <label for="noaplica2">No aplica</label>
+                </p>
+            </div>
+
+            <div class="pregunta-bloque">
+                <h3>La obligación del futuro contratista de someterse en todo caso a la normativa nacional y de la Unión Europea en materia de protección de datos</h3>
+                <p>
+                    <input type="checkbox" id="cumple3">
+                    <label for="cumple3">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple3">
+                    <label for="nocumple3">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica3">
+                    <label for="noaplica3">No aplica</label>
+                </p>
+            </div>
+
+            <div class="pregunta-bloque">
+                <h3>Será obligatorio el establecimiento de una condición especial de ejecución que haga referencia a la obligación del contratista de someterse a la normativa nacional y de la Unión Europea en materia de protección de datos, advirtiéndose además al contratista de que esta obligación tiene el carácter de obligación contractual esencial de conformidad con lo dispuesto en la letra f) del apartado 1 del artículo 211</h3>
+                <p>
+                    <input type="checkbox" id="cumple4">
+                    <label for="cumple4">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple4">
+                    <label for="nocumple4">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica4">
+                    <label for="noaplica4">No aplica</label>
+                </p>
+            </div>
+
+            <div class="pregunta-bloque">
+                <h3>La obligación de la empresa adjudicataria de presentar antes de la formalización del contrato una declaración en la que ponga de manifiesto dónde van a estar ubicados los servidores y desde dónde se van a prestar los servicios asociados a los mismos.</h3>
+                <p>
+                    <input type="checkbox" id="cumple5">
+                    <label for="cumple5">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple5">
+                    <label for="nocumple5">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica5">
+                    <label for="noaplica5">No aplica</label>
+                </p>
+            </div>
+
+            <div class="pregunta-bloque">
+                <h3>La obligación de comunicar cualquier cambio que se produzca, a lo largo de la vida del contrato, de la información facilitada en la declaración a que se refiere la letra c) anterior.</h3>
+                <p>
+                    <input type="checkbox" id="cumple6">
+                    <label for="cumple6">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple6">
+                    <label for="nocumple6">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica6">
+                    <label for="noaplica6">No aplica</label>
+                </p>
+            </div>
+
+            <div class="pregunta-bloque">
+                <h3>La obligación de los licitadores de indicar en su oferta si tienen previsto subcontratar los servidores o los servicios asociados a los mismos, el nombre o el perfil empresarial, definido por referencia a las opciones de solvencia profesional o técnica, de los subcontratistas a los que se vaya a encomendar su realización.</h3>
+                <p>
+                    <input type="checkbox" id="cumple7">
+                    <label for="cumple7">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple7">
+                    <label for="nocumple7">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica7">
+                    <label for="noaplica7">No aplica</label>
+                </p>
+            </div>
+
+            <div class="pregunta-bloque">
+                <h3>Las obligaciones recogidas en las letras a) a e) anteriores en todo caso deberán ser calificadas como esenciales a los efectos de lo previsto en la letra f) del apartado 1 del artículo 211.</h3>
+                <p>
+                    <input type="checkbox" id="cumple8">
+                    <label for="cumple8">Cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="nocumple8">
+                    <label for="nocumple8">No cumple</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="noaplica8">
+                    <label for="noaplica8">No aplica</label>
+                </p>
+            </div>
+        </fieldset>
+    </div>
+
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script src="recuperar-script.js"></script>
+</body>
+</html>

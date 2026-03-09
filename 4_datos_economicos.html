@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pregunta-bloque {
+            margin: 32px 0 24px 0;
+            padding: 20px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+
+        .pregunta-bloque legend,
+        .pregunta-bloque h3 {
+            font-weight: bold;
+        }
+
+        .pregunta-bloque fieldset {
+            margin-top: 12px;
+            margin-bottom: 8px;
+            border: none;
+            padding: 0;
+        }
+
+        .pregunta-bloque label {
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Opciones Seleccionadas</h1>
+        <h2>Seguimiento del Progreso</h2>
+    </header>
+    <main>
+        <section>
+            <ul id="listaOpciones"></ul>
+        </section>
+
+        <!-- Barra de progreso -->
+        <section aria-label="Barra de progreso">
+            <div id="avisoAvance" class="avance"></div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                    aria-valuemax="100">0%</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Datos económicos</h2>
+
+            <!-- Presupuesto base de licitación -->
+            <div class="pregunta-bloque">
+                <h3>Presupuesto base de licitación formulado por la Administración</h3>
+                <fieldset>
+                    <legend>Coincidencia con el pliego de prescripciones técnicas</legend>
+                    <label for="pliego-coincide"><input type="checkbox" id="pliego-coincide"> Coincide</label>
+                    <label for="pliego-nocoincide"><input type="checkbox" id="pliego-nocoincide"> No coincide</label>
+                    <label for="pliego-noaplica"><input type="checkbox" id="pliego-noaplica"> No aplica</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Coincidencia con la memoria</legend>
+                    <label for="memoria-coincide"><input type="checkbox" id="memoria-coincide"> Coincide</label>
+                    <label for="memoria-nocoincide"><input type="checkbox" id="memoria-nocoincide"> No coincide</label>
+                    <label for="memoria-noaplica"><input type="checkbox" id="memoria-noaplica"> No aplica</label>
+                </fieldset>
+            </div>
+
+            <!-- Distribución en anualidades -->
+            <div class="pregunta-bloque">
+                <h3>Distribución en anualidades</h3>
+                <fieldset>
+                    <label for="anualidades-cumple"><input type="checkbox" id="anualidades-cumple"> Cumple</label>
+                    <label for="anualidades-nocumple"><input type="checkbox" id="anualidades-nocumple"> No cumple</label>
+                    <label for="anualidades-noaplica"><input type="checkbox" id="anualidades-noaplica"> No aplica</label>
+                </fieldset>
+            </div>
+
+            <!-- Existencia de crédito -->
+            <div class="pregunta-bloque">
+                <h3>Mención expresa de la existencia de los créditos precisos</h3>
+                <fieldset>
+                    <label for="credito-si"><input type="checkbox" id="credito-si" onclick="mostrarOcultar('credito', 'anticipada')"> Sí</label>
+                    <label for="credito-no"><input type="checkbox" id="credito-no" onclick="mostrarOcultar('credito', 'anticipada')"> No</label>
+                </fieldset>
+            </div>
+
+            <!-- Tramitación anticipada -->
+            <div class="pregunta-bloque" id="anticipada" style="display: none;">
+                <h3>Tramitación anticipada (artículo 69.4 de la Ley)</h3>
+                <fieldset>
+                    <label for="anticipada-nocumple"><input type="checkbox" id="anticipada-nocumple" onclick="mostrarOcultar('anticipada', 'noGastos')"> No cumple</label>
+                </fieldset>
+            </div>
+
+            <!-- No origina gastos -->
+            <div class="pregunta-bloque" id="noGastos" style="display: none;">
+                <h3>El contrato no origina gastos para la Administración</h3>
+                <fieldset>
+                    <label for="nogastos-noaplica"><input type="checkbox" id="nogastos-noaplica"> No aplica</label>
+                    <label for="nogastos-nocumple"><input type="checkbox" id="nogastos-nocumple"> No cumple</label>
+                </fieldset>
+            </div>
+
+            <!-- Gastos de publicidad -->
+            <div class="pregunta-bloque">
+                <h3>Importe máximo de los gastos de publicidad de licitación del contrato</h3>
+                <fieldset>
+                    <label for="publicidad-nocumple"><input type="checkbox" id="publicidad-nocumple"> No cumple</label>
+                </fieldset>
+            </div>
+            <div id="bloqueConcesionServicios" class="ocultar">
+        <legend>
+            <h2>
+                Valor de la concesión
+            </h2>
+        </legend>
+        <h3>
+            ¿Se ha calculado?
+        </h3>
+        
+        <div class="pregunta-bloque">
+            <h4></h4>
+            <p><input type="checkbox"><label for="">Si</p>
+            <p><input type="checkbox"><label for=""> No</p>
+        </div>
+        <h3>
+            ¿Se ha hecho referencia a la forma de cálculo?
+        </h3>
+        
+        <div class="pregunta-bloque">
+            <h4></h4>
+            <p><input type="checkbox"><label for="">Si</p>
+            <p><input type="checkbox"><label for=""> No</p>
+        </div>
+
+
+        </section>
+
+        <!-- Botón para avanzar a la siguiente página -->
+        <div style="text-align: right; margin-top: 20px;">
+            <button type="button" onclick="avanzar()">Siguiente</button>
+        </div>
+    </main>
+    <script src="recuperar-script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones Seleccionadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Opciones seleccionadas</h1>
+    <ul id="listaOpciones"></ul>
+        <!--prueba de barra-->
+        <h1>Seguimiento del Progreso</h1>
+
+        <!-- Texto de avance -->
+        <div id="progress-text">Paso 1 de 18</div>
+    
+        <!-- Contenedor de la barra de progreso -->
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar">0%</div>
+        </div>
+    
+        <!-- Aviso de avance inicial -->
+        <div id="avisoAvance">Cargando progreso...</div>
+        <legend>
+    <h2>
+        Precio
+    </h2>
+    </legend>
+    <!---------------------------------------------------------------------------------------------------------------->
+    <h3>
+        Se establece el régimen de pagos
+    </h3>
+    <div class="pregunta-bloque">
+        <h4></h4>
+        <p><input type="checkbox"><label for="">Cumple</p>
+        <p><input type="checkbox"><label for=""> No cumple</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+    <!---------------------------------------------------------------------------------------------------------------->
+    <h3>Formula de revisión de precios</h3>
+    <div class="pregunta-bloque">
+        <h4></h4>
+        <p><input type="checkbox"><label for=""> Se establece</p>
+        <p><input type="checkbox"><label for="">Se indica que no es procedente</p>
+        <p><input type="checkbox"><label for=""> No aplica</p>
+    </div>
+
+    <!---------------------- SERVICIOS----------------------------------------------------------------------------------------------------- -->
+    <div id="bloqueServicios" class="ocultar">
+        <!---------------------------------------------------------------------------------------------------------------->
+        <h3>Sistema de determinación del precio</h3>
+        <div class="pregunta-bloque">
+            <h4></h4>
+            <p><input type="checkbox"><label for=""> Tanto alzado</p>
+            <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','unitarios')"><label for="">
+                    Precios unitarios</p>
+            <p><input type="checkbox"><label for=""> Por administración </p>
+            <p><input type="checkbox" name="opcion" onchange="mostrarOcultar('opcion','unitarios')"><label for=""> Por
+                    tarifas </p>
+        </div>
+    </div>
+    <div id="unitarios" style="display:none">
+        <!---------------------------------------------------------------------------------------------------------------->
+        <h3></h3>
+        <div class="subpregunta">
+            <h4>¿Se ha limitado la cantidad al presupuesto?</h4>
+            <p><input type="checkbox">Cumple</p> 
+            <p><input type="checkbox"> No cumple</p>
+            <p><input type="checkbox"> No aplica</p>
+        </div>
+        <blockquote>
+            <p>El importe del valor estimado por lote tiene carácter meramente orientativo y no vinculante. En
+                consecuencia, no existe obligación de adquisición de un volumen determinado por parte del órgano de
+                contratación.</p>
+        </blockquote>
+    </div>
+    <div id="unitarios" style="display:none">
+        <!---------------------------------------------------------------------------------------------------------------->
+        <h3></h3>
+        <div class="subpregunta">
+            <h4> ¿Se han previsto los pagos parciales?</h4>
+            <p><input type="checkbox">Cumple</p> 
+            <p><input type="checkbox"> No cumple</p>
+            <p><input type="checkbox"> No aplica</p>
+        </div>
+        <blockquote>
+            <p>
+                <!---------------------------------------------------------------------------------------------------------------->
+                <h3>Claúsula</h3>
+                En el caso de entregas parciales, cuando así se hayan previsto, el contratista tendrá derecho a tantos
+                pagos
+                parciales como entregas, una vez que los vehículos hayan sido recibidos de conformidad. La entrega
+                exigirá
+                un acto formal y positivo de recepción de los vehículos de acuerdo con las disposiciones vigentes.
+            </p>
+        </blockquote>
+    </div>
+    <div id="bloqueObras" class="ocultar">
+        <p>Contenido del Bloque Obras</p>
+    </div>
+    <div id="bloqueOpcion3" class="ocultar">
+        <p>Contenido del Bloque 3</p>
+    </div>
+    <!-- Botón para avanzar a la siguiente página -->
+    <div style="text-align: right; margin-top: 20px;">
+        <button type="button" onclick="avanzar()">Siguiente</button>
+    </div>
+
+    <script src="recuperar-script.js"></script>
+</body>
+</html>
